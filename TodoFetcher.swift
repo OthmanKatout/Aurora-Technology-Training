@@ -19,5 +19,16 @@ import Foundation
     return todoArray
     }
     
+    do{
+        
+        let todoArray = try await fetchTodos()
+    }catch{
+        
+        print("Some problem have occured, sorry for that ...")
+    }
+    
+   
+    
+    
     
 }
