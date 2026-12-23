@@ -11,7 +11,7 @@ import Foundation
         var completed = false
     }
     
-    func fetchTodos () async throw -> [Todo]{
+    func fetchTodos () async throws -> [Todo]{
         
     var url = "https://jsonplaceholder.typicode.com/todos"
     let (data , responce) = try await URLSession.shared.data(from: url)
@@ -28,8 +28,8 @@ import Foundation
             if (id > 10){
                 break;
             }
-            let mark = todo.completed ? "✅" : "❌"
-            print("\(mark) \(todo.title)")
+            let mark = completed ? "✅" : "❌"
+            print("\(mark) \(title)")
         }
     }catch{
         
