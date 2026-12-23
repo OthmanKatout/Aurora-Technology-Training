@@ -11,25 +11,30 @@ import Foundation
         var completed = false
     }
     
-    func fetchTodos () async throws -> [Todo]{
-        
-    var url = "https://jsonplaceholder.typicode.com/todos"
-    let (data , responce) = try await URLSession.shared.data(from: url)
-    let todoArray = try JSONDecoder().decode([Todo].self, from: data)
-    return todoArray
+    @MainActor
+    func fetchTodos (url : String) async throws -> [Todo]{
+      
+        if let Url = URL(string : url){
+            let (data , responce) = try await URLSession.shared.data(from: Url)
+            let todoArray = try JSONDecoder().decode([Todo].self, from: data)
+            return todoArray
+        }
+        else{
+            throw URLError(.badURL)
+        }
     }
     
     do{
         
-        let todoArray = try await fetchTodos()
+        let todoArray = try await fetchTodos(url : "https://jsonplaceholder.typicode.com/todos")
         
-        for (id , title , completed) in todoArray{
+        for todo in todoArray{
             
-            if (id > 10){
+            if (todo.id > 10){
                 break;
             }
-            let mark = completed ? "✅" : "❌"
-            print("\(mark) \(title)")
+            let mark = todo.completed ? "✅" : "❌"
+            print("\(mark) \(todo.title)")
         }
     }catch{
         
