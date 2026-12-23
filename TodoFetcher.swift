@@ -10,7 +10,14 @@ import Foundation
         var title = ""
         var completed = false
     }
-
+    
+    func fetchTodos () async throw -> [Todo]{
+        
+    var url = "https://jsonplaceholder.typicode.com/todos"
+    let (data , responce) = try await URLSession.shared.data(from: url)
+    let todoArray = try JSONDecoder().decode([Todo].self, from: data)
+    return todoArray
+    }
     
     
 }
