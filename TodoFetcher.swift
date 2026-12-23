@@ -22,13 +22,18 @@ import Foundation
     do{
         
         let todoArray = try await fetchTodos()
+        
+        for (id , title , completed) in todoArray{
+            
+            if (id > 10){
+                break;
+            }
+            let mark = todo.completed ? "✅" : "❌"
+            print("\(mark) \(todo.title)")
+        }
     }catch{
         
-        print("Some problem have occured, sorry for that ...")
+        print("Something went wrong : \(error)")
     }
-    
-   
-    
-    
     
 }
